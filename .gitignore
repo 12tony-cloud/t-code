@@ -1,4 +1,4 @@
-# Logs
+﻿# Logs
 logs
 *.log
 npm-debug.log*
@@ -50,3 +50,7 @@ id_dsa*
 *.njsproj
 *.sln
 *.sw?
+
+# Build artifacts
+build/
+wake_runner.cmd
