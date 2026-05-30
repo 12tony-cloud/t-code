@@ -1,0 +1,222 @@
+:root {
+  /* Background */
+  --bg-deep: #0A0E17;
+  --bg-panel: rgba(12, 16, 28, 0.92);
+  --bg-card: rgba(16, 22, 42, 0.85);
+  --bg-hover: rgba(0, 102, 255, 0.08);
+  --bg-active: rgba(0, 102, 255, 0.15);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(0, 102, 255, 0.25);
+
+  /* Accent Colors */
+  --accent-primary: #0066FF;
+  --accent-primary-light: #3388FF;
+  --accent-primary-dark: #0044CC;
+  --accent-secondary: #00FF9D;
+  --accent-secondary-light: #33FFB4;
+  --accent-warning: #FFB800;
+  --accent-danger: #FF4444;
+
+  /* Text */
+  --text-primary: #E0E6ED;
+  --text-secondary: #8899AA;
+  --text-muted: #556677;
+  --text-accent: #0066FF;
+
+  /* Glows */
+  --glow-blue: 0 0 10px rgba(0, 102, 255, 0.3), 0 0 30px rgba(0, 102, 255, 0.1);
+  --glow-green: 0 0 10px rgba(0, 255, 157, 0.3), 0 0 30px rgba(0, 255, 157, 0.1);
+  --glow-purple: 0 0 10px rgba(128, 0, 255, 0.3), 0 0 30px rgba(128, 0, 255, 0.1);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Layout */
+  --sidebar-width: 300px;
+  --right-panel-width: 380px;
+  --statusbar-height: 32px;
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Font face */
+@font-face {
+  font-family: 'Geist';
+  src: url('https://cdn.jsdelivr.net/npm/geist@1.7.0/dist/fonts/geist-sans/Geist-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('https://cdn.jsdelivr.net/npm/geist@1.7.0/dist/fonts/geist-sans/Geist-Medium.woff2') format('woff2');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('https://cdn.jsdelivr.net/npm/geist@1.7.0/dist/fonts/geist-sans/Geist-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('https://cdn.jsdelivr.net/npm/geist@1.7.0/dist/fonts/geist-mono/GeistMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+
+/* ======= Preview Panel Markdown Styles ======= */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  color: var(--text-primary);
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.markdown-body h1 { font-size: 18px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px; }
+.markdown-body h2 { font-size: 16px; }
+.markdown-body h3 { font-size: 14px; }
+.markdown-body p { color: var(--text-secondary); line-height: 1.6; margin: 6px 0; font-size: 13px; }
+.markdown-body ul, .markdown-body ol { padding-left: 20px; margin: 6px 0; }
+.markdown-body li { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.markdown-body a { color: #0066FF; text-decoration: none; }
+.markdown-body a:hover { text-decoration: underline; }
+.markdown-body blockquote {
+  border-left: 3px solid var(--accent-primary);
+  padding: 8px 12px;
+  margin: 10px 0;
+  background: rgba(0, 102, 255, 0.05);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.markdown-body table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+.markdown-body th {
+  border: 1px solid var(--border-subtle);
+  padding: 6px 10px;
+  background: rgba(0, 102, 255, 0.08);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+}
+.markdown-body td {
+  border: 1px solid var(--border-subtle);
+  padding: 6px 10px;
+  color: var(--text-secondary);
+}
+.markdown-body code:not(pre code) {
+  background: rgba(0, 102, 255, 0.12);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'Geist Mono', monospace;
+  color: #00FF9D;
+}
+.markdown-body pre { margin: 12px 0; border-radius: 8px; overflow: hidden; }
+.markdown-body hr { border: none; border-top: 1px solid var(--border-subtle); margin: 16px 0; }
+.markdown-body img { max-width: 100%; border-radius: 6px; margin: 8px 0; }
+
+/* Custom scrollbar for preview */
+.markdown-body::-webkit-scrollbar { width: 4px; }
+.markdown-body::-webkit-scrollbar-track { background: transparent; }
+.markdown-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+.markdown-body::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+/* ======= Settings Page Styles ======= */
+
+/* Hide scrollbar for tabs */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Settings content scrollbar */
+.settings-content::-webkit-scrollbar { width: 4px; }
+.settings-content::-webkit-scrollbar-track { background: transparent; }
+.settings-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+.settings-content::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+/* Range input thumb */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0066FF;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0, 102, 255, 0.5);
+  border: 2px solid rgba(255,255,255,0.2);
+  transition: box-shadow 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 12px rgba(0, 102, 255, 0.7);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0066FF;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0, 102, 255, 0.5);
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+/* Textarea resize handle */
+textarea {
+  font-family: inherit;
+}
+
+/* Focus ring for inputs */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+}
+
+/* Glass card effect */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* Pulse animation for running indicator */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Spin animation for sync icon */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Thinking dot bounce */
+@keyframes thinkingDot {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.8); }
+}
+
+/* Fade in up animation for messages */
+.animate-fade-in-up {
+  animation: fadeInUp 0.3s ease-out;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

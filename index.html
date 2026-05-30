@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0E17" />
+    <meta name="description" content="T Code - Universal AI Agent supporting multiple LLM providers" />
+    <title>T Code - Universal AI Agent</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #0A0E17;
+        min-height: 100vh;
+        width: 100%;
+        overflow: hidden;
+      }
+      #root {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+      #loading-indicator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        gap: 16px;
+        color: #8899AA;
+        font-family: monospace;
+        font-size: 13px;
+      }
+      #loading-indicator .title {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        background: linear-gradient(135deg, #0066FF, #00FF9D);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      #loading-indicator .spinner {
+        width: 24px;
+        height: 24px;
+        border: 2px solid rgba(0,102,255,0.2);
+        border-top-color: #0066FF;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="loading-indicator">
+        <div class="title">T CODE</div>
+        <div class="spinner"></div>
+        <div>Loading...</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

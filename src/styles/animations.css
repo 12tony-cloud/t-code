@@ -1,0 +1,135 @@
+/* Animations & Keyframes */
+
+/* Scan line effect */
+@keyframes scanDown {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes scanFlicker {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.06; }
+  92% { opacity: 0.08; }
+  94% { opacity: 0.02; }
+}
+
+/* Glow pulse */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 102, 255, 0.2), 0 0 20px rgba(0, 102, 255, 0.1); }
+  50% { box-shadow: 0 0 10px rgba(0, 102, 255, 0.4), 0 0 40px rgba(0, 102, 255, 0.2); }
+}
+
+@keyframes glowPulseGreen {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 255, 157, 0.2), 0 0 20px rgba(0, 255, 157, 0.1); }
+  50% { box-shadow: 0 0 10px rgba(0, 255, 157, 0.4), 0 0 40px rgba(0, 255, 157, 0.2); }
+}
+
+/* Text shimmer */
+@keyframes textShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Border trace */
+@keyframes borderTrace {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Typewriter cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Rotate */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Data flow */
+@keyframes dataFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+/* Particle float */
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
+  50% { transform: translateY(-10px) scale(1.1); opacity: 0.8; }
+}
+
+/* Thinking dots */
+@keyframes thinkingDot {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Neon flicker */
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow: 0 0 7px rgba(0, 102, 255, 0.6), 0 0 10px rgba(0, 102, 255, 0.4), 0 0 21px rgba(0, 102, 255, 0.3);
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+/* Utility animation classes */
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s var(--transition-base) both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s var(--transition-base) both;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.animate-glow-green {
+  animation: glowPulseGreen 2s ease-in-out infinite;
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.animate-rotate {
+  animation: rotate 2s linear infinite;
+}
+
+.animate-text-shimmer {
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-primary));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textShimmer 3s linear infinite;
+}

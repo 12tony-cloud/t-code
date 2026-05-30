@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+@import './theme.css';
+@import './animations.css';
+@import './glass.css';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 14px;
+}
+
+body {
+  font-family: 'Inter', 'Geist', system-ui, -apple-system, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 102, 255, 0.3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 102, 255, 0.6);
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 102, 255, 0.4);
+  color: #fff;
+}
+
+.sidebar-card-button {
+  outline: none !important;
+}
+
+.sidebar-card-button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.sidebar-card-button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.sidebar-card-button::-moz-focus-inner {
+  border: 0 !important;
+}
+
+/* ── Resize performance: freeze iframe during drag ── */
+body.resizing iframe {
+  pointer-events: none !important;
+}
+
+/* ── Panel resize optimization ── */
+body.resizing [style*="transition"] {
+  /* Transitions are already disabled via --is-resizing CSS variable;
+     this is a belt-and-suspenders fallback */
+}
